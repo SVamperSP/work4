@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>潮汕功夫茶 | 传承百年茶道文化</title>
+    <style>
+        :root {
+            --bg-cream: #fdf6ed;
+            --bg-warm: #faf3e6;
+            --gold: #b8862d;
+            --gold-light: #d4a853;
+            --gold-dark: #8b5e2b;
+            --brown-deep: #3e2216;
+            --brown-mid: #5c3d2e;
+            --brown-light: #7d5a3c;
+            --red-accent: #a03030;
+            --red-warm: #c2493a;
+            --cream: #fef9f2;
+            --white-soft: #fffdf9;
+            --text-dark: #2c1a0e;
+            --text-mid: #4a3320;
+            --text-light: #6b4f35;
+            --shadow-soft: 0 4px 20px rgba(60, 34, 22, 0.08);
+            --shadow-card: 0 8px 32px rgba(60, 34, 22, 0.12);
+            --shadow-gold: 0 4px 16px rgba(184, 134, 45, 0.25);
+            --border-ornate: #d4b896;
+            --jade-green: #7a9a7e;
+            --jade-light: #b5ccb8;
+            --transition-smooth: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', 'STSong', 'Songti SC', 'SimSun', 'KaiTi', 'STKaiti', '华文楷体', serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(ellipse at 15% 10%, rgba(184, 134, 45, 0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 85% 90%, rgba(122, 154, 126, 0.05) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 50%, rgba(210, 170, 140, 0.03) 0%, transparent 70%);
+        }
+
+        /* ============ 顶部装饰条 ============ */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg,
+                    transparent 0%, var(--gold-dark) 10%, var(--gold) 25%,
+                    var(--gold-light) 50%, var(--gold) 75%, var(--gold-dark) 90%, transparent 100%);
+            z-index: 1001;
+            opacity: 0.85;
+        }
+
+        /* ============ 主容器 ============ */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ============ 头部 ============ */
+        .header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 6px;
+        }
+
+        .header-logo .logo-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #d4a853 0%, #8b5e2b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fff;
+            box-shadow: var(--shadow-gold);
+            position: relative;
+            flex-shrink: 0;
+        }
+        .header-logo .logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(184, 134, 45, 0.5);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+        @keyframes logoPulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+        }
+
+        .header-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--brown-deep);
+            text-shadow: 1px 1px 0 rgba(180, 140, 100, 0.3);
+        }
+        .header-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+
+        /* ============ 导航栏 ============ */
+        .nav-wrapper {
+            position: sticky;
+            top: 12px;
+            z-index: 100;
+            margin: 10px 0 28px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-bar {
+            display: flex;
+            gap: 6px;
+            background: rgba(255, 253, 249, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 50px;
+            padding: 6px 10px;
+            box-shadow: var(--shadow-soft), 0 1px 0 rgba(180, 140, 100, 0.2);
+            border: 1px solid rgba(200, 170, 130, 0.35);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 11px 26px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+            color: var(--text-mid);
+            border-radius: 40px;
+            transition: all var(--transition-smooth);
+            white-space: nowrap;
+            position: relative;
+            font-weight: 500;
+        }
+        .nav-btn:hover {
+            color: var(--brown-deep);
+            background: rgba(184, 134, 45, 0.08);
+        }
+        .nav-btn.active {
+            background: linear-gradient(135deg, #8b5e2b 0%, #5c3d2e 100%);
+            color: #fdf6ed;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(60, 34, 22, 0.3);
+            letter-spacing: 2px;
+        }
+        .nav-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: var(--gold-light);
+            border-radius: 2px;
+        }
+
+        /* ============ 内容区 ============ */
+        .content-area {
+            flex: 1;
+            position: relative;
+        }
+
+        .page {
+            display: none;
+            animation: pageFadeIn 0.5s ease forwards;
+            padding-bottom: 40px;
+        }
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ 卡片样式 ============ */
+        .card {
+            background: var(--white-soft);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(200, 170, 140, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 40px rgba(60, 34, 22, 0.16);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--jade-green), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .card:hover::before {
+            opacity: 0.7;
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            color: var(--brown-deep);
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-title .icon-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* ============ 第1页：官网介绍 ============ */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        @media (max-width: 768px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+            }
+            .nav-btn {
+                padding: 9px 16px;
+                font-size: 0.85rem;
+                letter-spacing: 1px;
+            }
+            .header-title {
+                font-size: 1.5rem;
+            }
+            .card {
+                padding: 20px;
+            }
+        }
+
+        .hero-text h2 {
+            font-size: 2rem;
+            color: var(--brown-deep);
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .hero-text .highlight {
+            color: var(--red-warm);
+            position: relative;
+        }
+        .hero-text p {
+            color: var(--text-mid);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 8px;
+        }
+        .hero-image {
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d5c0 40%, #dcc8a8 100%);
+            border-radius: 20px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: rgba(139, 94, 43, 0.5);
+            border: 2px dashed rgba(180, 140, 100, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-image::after {
+            content: '🍵';
+            position: absolute;
+            font-size: 5rem;
+            opacity: 0.7;
+            animation: floatTea 4s ease-in-out infinite;
+        }
+        @keyframes floatTea {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            30% {
+                transform: translateY(-14px) rotate(3deg);
+            }
+            60% {
+                transform: translateY(-6px) rotate(-2deg);
+            }
+        }
+        .hero-image .steam {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.5;
+            animation: steamRise 3s ease-in-out infinite;
+        }
+        .hero-image .steam:nth-child(1) {
+            top: 40%;
+            left: 35%;
+            animation-delay: 0s;
+        }
+        .hero-image .steam:nth-child(2) {
+            top: 30%;
+            left: 55%;
+            animation-delay: 1.2s;
+        }
+        .hero-image .steam:nth-child(3) {
+            top: 35%;
+            left: 48%;
+            animation-delay: 2.4s;
+        }
+        @keyframes steamRise {
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: translateY(0);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateY(-20px);
+            }
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .feature-item {
+            text-align: center;
+            padding: 20px 14px;
+            background: linear-gradient(180deg, #fffdf9 0%, #fdf6ed 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(200, 170, 140, 0.3);
+            transition: all 0.3s ease;
+        }
+        .feature-item:hover {
+            border-color: var(--gold);
+            box-shadow: var(--shadow-gold);
+            transform: translateY(-3px);
+        }
+        .feature-icon {
+            font-size: 2.6rem;
+            margin-bottom: 8px;
+        }
+        .feature-item h4 {
+            color: var(--brown-deep);
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+        .feature-item p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* ============ 第2页：点单 ============ */
+        .menu-category {
+            margin-bottom: 28px;
+        }
+        .menu-category h3 {
+            font-size: 1.3rem;
+            color: var(--brown-deep);
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(184, 134, 45, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 18px;
+            background: var(--white-soft);
+            border-radius: 12px;
+            border: 1px solid rgba(200, 170, 140, 0.25);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .menu-item:hover {
+            border-color: var(--gold);
+            box-shadow: var(--shadow-soft);
+            background: #fffefb;
+        }
+        .menu-item .item-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f5e6d3, #e8d5c0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+        .menu-item .item-info {
+            flex: 1;
+        }
+        .menu-item .item-name {
+            font-weight: 600;
+            color: var(--brown-deep);
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+        }
+        .menu-item .item-desc {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        .menu-item .item-price {
+            font-weight: 700;
+            color: var(--red-warm);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+        .menu-item .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--red-warm);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* ============ 第3页：外送 ============ */
+        .delivery-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        .delivery-card {
+            text-align: center;
+            padding: 24px 18px;
+            background: var(--white-soft);
+            border-radius: 14px;
+            border: 1px solid rgba(200, 170, 140, 0.3);
+            transition: all 0.3s;
+        }
+        .delivery-card:hover {
+            box-shadow: var(--shadow-card);
+            border-color: var(--gold);
+        }
+        .delivery-card .dc-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .delivery-card h4 {
+            color: var(--brown-deep);
+            letter-spacing: 1px;
+        }
+        .delivery-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        .order-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 500px;
+        }
+        .order-form input,
+        .order-form textarea,
+        .order-form select {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(180, 140, 100, 0.4);
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--white-soft);
+            transition: all 0.3s;
+            color: var(--text-dark);
+        }
+        .order-form input:focus,
+        .order-form textarea:focus,
+        .order-form select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(184, 134, 45, 0.08);
+        }
+        .btn-primary {
+            padding: 13px 28px;
+            background: linear-gradient(135deg, #8b5e2b 0%, #5c3d2e 100%);
+            color: #fdf6ed;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 14px rgba(60, 34, 22, 0.25);
+            align-self: flex-start;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 8px 24px rgba(60, 34, 22, 0.35);
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #9b6e3b 0%, #6b4d3e 100%);
+        }
+
+        /* ============ 第4页：加盟 ============ */
+        .franchise-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        .benefit-card {
+            text-align: center;
+            padding: 24px 16px;
+            background: linear-gradient(180deg, #fffefb 0%, #fdf6ed 100%);
+            border-radius: 14px;
+            border: 1px solid rgba(200, 170, 140, 0.3);
+            transition: all 0.3s;
+        }
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+        }
+        .benefit-card .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .benefit-card h4 {
+            color: var(--brown-deep);
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+        }
+        .benefit-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+            line-height: 1.6;
+        }
+        .steps-list {
+            list-style: none;
+            padding: 0;
+        }
+        .steps-list li {
+            padding: 14px 18px;
+            margin: 8px 0;
+            background: var(--white-soft);
+            border-radius: 10px;
+            border-left: 4px solid var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+        .steps-list li:hover {
+            background: #fffefb;
+            box-shadow: var(--shadow-soft);
+            border-left-color: var(--red-warm);
+        }
+        .steps-list .step-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* ============ 第5页：产品介绍 ============ */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: var(--white-soft);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(200, 170, 140, 0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--gold);
+        }
+        .product-card .product-img {
+            height: 180px;
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d5c0 50%, #dcc8a8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card .product-img::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+        .product-card .product-body {
+            padding: 18px;
+        }
+        .product-card .product-body h4 {
+            color: var(--brown-deep);
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+        }
+        .product-card .product-body p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+            line-height: 1.6;
+        }
+        .product-card .product-body .price-tag {
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 700;
+            color: var(--red-warm);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+        .product-card .product-body .origin-tag {
+            display: inline-block;
+            margin-left: 8px;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            background: rgba(180, 140, 100, 0.15);
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* ============ 页脚 ============ */
+        .footer {
+            text-align: center;
+            padding: 28px 20px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(200, 170, 140, 0.3);
+            margin-top: auto;
+        }
+        .footer .divider {
+            display: inline-block;
+            margin: 0 10px;
+            color: var(--gold);
+        }
+
+        /* ============ 响应式 ============ */
+        @media (max-width: 600px) {
+            .nav-bar {
+                gap: 2px;
+                padding: 4px 6px;
+                border-radius: 30px;
+            }
+            .nav-btn {
+                padding: 8px 13px;
+                font-size: 0.78rem;
+                letter-spacing: 0.5px;
+            }
+            .header-title {
+                font-size: 1.3rem;
+                letter-spacing: 1px;
+            }
+            .hero-text h2 {
+                font-size: 1.4rem;
+            }
+            .card {
+                padding: 16px;
+                border-radius: 12px;
+            }
+            .menu-grid,
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-image {
+                height: 200px;
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- ==================== 头部 ==================== -->
+        <header class="header">
+            <div class="header-logo">
+                <div class="logo-icon">茶</div>
+                <div>
+                    <div class="header-title">潮汕功夫茶</div>
+                    <div class="header-subtitle">CHAOSHAN GONGFU TEA · 始于1878</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== 导航栏 ==================== -->
+        <nav class="nav-wrapper">
+            <div class="nav-bar" id="navBar">
+                <button class="nav-btn active" data-page="page1">🏠 官网首页</button>
+                <button class="nav-btn" data-page="page2">📋 在线点单</button>
+                <button class="nav-btn" data-page="page3">🛵 外送服务</button>
+                <button class="nav-btn" data-page="page4">🤝 品牌加盟</button>
+                <button class="nav-btn" data-page="page5">🍃 产品介绍</button>
+            </div>
+        </nav>
+
+        <!-- ==================== 内容区 ==================== -->
+        <main class="content-area">
+
+            <!-- ========== 第1页：官网介绍 ========== -->
+            <section class="page active" id="page1">
+                <div class="hero-section">
+                    <div class="hero-text">
+                        <h2>一壶<span class="highlight">功夫茶</span><br>半部潮汕史</h2>
+                        <p>
+                            潮汕功夫茶，源于唐宋，盛于明清，是中国茶道文化的活化石。
+                            以"精、细、净、雅"著称，讲究"高冲低斟、刮沫淋盖、关公巡城、韩信点兵"的冲泡技法，
+                            每一杯茶汤都承载着潮汕人对生活的热爱与对客人的敬重。
+                        </p>
+                        <p style="font-size:0.9rem; color: var(--text-light);">
+                            "有闲来食茶" —— 这是我们最诚挚的邀约。
+                        </p>
+                    </div>
+                    <div class="hero-image">
+                        <span class="steam">💨</span>
+                        <span class="steam">💨</span>
+                        <span class="steam">💨</span>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🏺</div>
+                        <h4>百年传承</h4>
+                        <p>五代茶人匠心坚守</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🌿</div>
+                        <h4>原产地直供</h4>
+                        <p>凤凰山单丛核心产区</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔥</div>
+                        <h4>炭焙工艺</h4>
+                        <p>古法荔枝木炭慢焙</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🫖</div>
+                        <h4>朱泥手拉壶</h4>
+                        <p>国家级非遗技艺</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎓</div>
+                        <h4>茶道教学</h4>
+                        <p>沉浸式功夫茶体验</p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:24px;">
+                    <div class="card-title"><span class="icon-dot"></span>品牌故事</div>
+                    <p style="color:var(--text-mid); line-height:2;">
+                        1878年，先祖在潮州古城开设第一家茶庄，以"诚心制茶、以茶会友"为训。
+                        百余年来，我们走遍凤凰山每一片茶园，精选海拔800米以上的老枞茶树，
+                        坚持传统炭焙工艺，让每一片茶叶都蕴含着山野的灵气与制茶人的温度。
+                        如今，我们带着这份传承，将潮汕功夫茶文化传播到更远的地方。
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========== 第2页：在线点单 ========== -->
+            <section class="page" id="page2">
+                <div class="card">
+                    <div class="card-title"><span class="icon-dot"></span>茶品菜单</div>
+                    <p style="color:var(--text-light); margin-bottom:18px;">精选凤凰单丛系列 · 传统功夫茶体验</p>
+
+                    <div class="menu-category">
+                        <h3>🍂 经典单丛系列</h3>
+                        <div class="menu-grid">
+                            <div class="menu-item">
+                                <div class="item-icon">🍵</div>
+                                <div class="item-info">
+                                    <div class="item-name">蜜兰香单丛</div>
+                                    <div class="item-desc">蜜韵悠长·兰花香显</div>
+                                </div>
+                                <div class="item-price">¥48</div>
+                                <span class="badge">招牌</span>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-icon">🌺</div>
+                                <div class="item-info">
+                                    <div class="item-name">鸭屎香单丛</div>
+                                    <div class="item-desc">银花香型·清雅高锐</div>
+                                </div>
+                                <div class="item-price">¥58</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-icon">🌲</div>
+                                <div class="item-info">
+                                    <div class="item-name">老枞水仙</div>
+                                    <div class="item-desc">枞韵饱满·醇厚回甘</div>
+                                </div>
+                                <div class="item-price">¥68</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-icon">🌸</div>
+                                <div class="item-info">
+                                    <div class="item-name">桂花香单丛</div>
+                                    <div class="item-desc">清甜桂花·馥郁持久</div>
+                                </div>
+                                <div class="item-price">¥52</div>
+                                <span class="badge">新品</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-category">
+                        <h3>🫖 功夫茶套餐</h3>
+                        <div class="menu-grid">
+                            <div class="menu-item">
+                                <div class="item-icon">🎋</div>
+                                <div class="item-info">
+                                    <div class="item-name">双人品茗套餐</div>
+                                    <div class="item-desc">含两款单丛+茶点+茶具使用</div>
+                                </div>
+                                <div class="item-price">¥128</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-icon">🏮</div>
+                                <div class="item-info">
+                                    <div class="item-name">雅集四君子</div>
+                                    <div class="item-desc">四款经典单丛品鉴+茶艺表演</div>
+                                </div>
+                                <div class="item-price">¥198</div>
+                                <span class="badge">推荐</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-category">
+                        <h3>🍡 茶点小食</h3>
+                        <div class="menu-grid">
+                            <div class="menu-item">
+                                <div class="item-icon">🥮</div>
+                                <div class="item-info">
+                                    <div class="item-name">潮汕朥饼</div>
+                                    <div class="item-desc">传统手工酥皮绿豆馅</div>
+                                </div>
+                                <div class="item-price">¥28</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-icon">🍬</div>
+                                <div class="item-info">
+                                    <div class="item-name">花生糖方</div>
+                                    <div class="item-desc">酥脆香甜·配茶绝佳</div>
+                                </div>
+                                <div class="item-price">¥18</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== 第3页：外送服务 ========== -->
+            <section class="page" id="page3">
+                <div class="card">
+                    <div class="card-title"><span class="icon-dot"></span>外送服务</div>
+                    <p style="color:var(--text-light); margin-bottom:18px;">足不出户，品味正宗潮汕功夫茶</p>
+
+                    <div class="delivery-info">
+                        <div class="delivery-card">
+                            <div class="dc-icon">🛵</div>
+                            <h4>极速配送</h4>
+                            <p>下单后30-60分钟内送达</p>
+                        </div>
+                        <div class="delivery-card">
+                            <div class="dc-icon">📦</div>
+                            <h4>精心包装</h4>
+                            <p>专业茶饮密封包装，保温保鲜</p>
+                        </div>
+                        <div class="delivery-card">
+                            <div class="dc-icon">🗺️</div>
+                            <h4>配送范围</h4>
+                            <p>覆盖全市主要城区及周边</p>
+                        </div>
+                        <div class="delivery-card">
+                            <div class="dc-icon">💳</div>
+                            <h4>多种支付</h4>
+                            <p>支持微信·支付宝·到付</p>
+                        </div>
+                    </div>
+
+                    <h4 style="color:var(--brown-deep); letter-spacing:1px; margin-bottom:12px;">📝 快速下单</h4>
+                    <form class="order-form" onsubmit="event.preventDefault(); alert('感谢您的下单！我们将尽快为您配送。');">
+                        <input type="text" placeholder="您的姓名" required>
+                        <input type="tel" placeholder="联系电话" required>
+                        <input type="text" placeholder="配送地址" required>
+                        <select required>
+                            <option value="">选择茶品</option>
+                            <option value="蜜兰香">蜜兰香单丛 - ¥48</option>
+                            <option value="鸭屎香">鸭屎香单丛 - ¥58</option>
+                            <option value="老枞水仙">老枞水仙 - ¥68</option>
+                            <option value="桂花香">桂花香单丛 - ¥52</option>
+                            <option value="双人套餐">双人品茗套餐 - ¥128</option>
+                        </select>
+                        <textarea rows="3" placeholder="备注（可选）：如口味偏好、配送时间等"></textarea>
+                        <button type="submit" class="btn-primary">立即下单</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ========== 第4页：品牌加盟 ========== -->
+            <section class="page" id="page4">
+                <div class="card">
+                    <div class="card-title"><span class="icon-dot"></span>品牌加盟</div>
+                    <p style="color:var(--text-light); margin-bottom:18px;">
+                        携手传承潮汕功夫茶文化，共享百年品牌价值
+                    </p>
+
+                    <div class="franchise-benefits">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🏛️</div>
+                            <h4>百年品牌背书</h4>
+                            <p>传承五代的金字招牌，深厚的品牌文化底蕴</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">📚</div>
+                            <h4>全体系培训</h4>
+                            <p>茶艺师系统培训、门店运营管理全方位支持</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🌿</div>
+                            <h4>源头供应链</h4>
+                            <p>自有茶园直供，确保品质与成本优势</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">📈</div>
+                            <h4>持续运营支持</h4>
+                            <p>市场推广、新品研发、数字化系统赋能</p>
+                        </div>
+                    </div>
+
+                    <h4 style="color:var(--brown-deep); letter-spacing:1px; margin-bottom:12px;">📌 加盟流程</h4>
+                    <ul class="steps-list">
+                        <li>
+                            <span class="step-num">1</span>
+                            <span><strong>提交申请</strong> — 填写加盟意向表，我们将在48小时内与您联系</span>
+                        </li>
+                        <li>
+                            <span class="step-num">2</span>
+                            <span><strong>实地考察</strong> — 参观总部及旗舰店，深入了解品牌与文化</span>
+                        </li>
+                        <li>
+                            <span class="step-num">3</span>
+                            <span><strong>签订协议</strong> — 确认合作细节，签署加盟合同</span>
+                        </li>
+                        <li>
+                            <span class="step-num">4</span>
+                            <span><strong>培训开业</strong> — 系统培训+选址装修+开业支持一站式服务</span>
+                        </li>
+                    </ul>
+
+                    <p style="margin-top:18px; color:var(--text-mid); text-align:center; letter-spacing:1px;">
+                        📞 加盟热线：<strong style="color:var(--red-warm);">400-888-1878</strong>
+                        &nbsp;|&nbsp; 📧 邮箱：<strong>join@chaoshantea.com</strong>
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========== 第5页：产品介绍 ========== -->
+            <section class="page" id="page5">
+                <div class="card">
+                    <div class="card-title"><span class="icon-dot"></span>茶叶产品</div>
+                    <p style="color:var(--text-light); margin-bottom:18px;">凤凰单丛核心产区 · 古法炭焙 · 匠心出品</p>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <div class="product-img">🍂</div>
+                            <div class="product-body">
+                                <h4>蜜兰香单丛 · 精品装</h4>
+                                <p>产自凤凰山海拔850米老茶园，蜜韵悠长，兰花香显，回甘持久。</p>
+                                <span class="price-tag">¥288</span>
+                                <span class="origin-tag">凤凰镇·乌岽</span>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img">🌺</div>
+                            <div class="product-body">
+                                <h4>鸭屎香单丛 · 珍藏版</h4>
+                                <p>银花香型代表，清雅高锐，汤色金黄明亮，十泡有余香。</p>
+                                <span class="price-tag">¥358</span>
+                                <span class="origin-tag">凤凰镇·大庵</span>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img">🌲</div>
+                            <div class="product-body">
+                                <h4>老枞水仙 · 古树级</h4>
+                                <p>树龄80年以上老枞，枞韵饱满，木质香与花香交织，醇厚顺滑。</p>
+                                <span class="price-tag">¥528</span>
+                                <span class="origin-tag">凤凰镇·老枞区</span>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img">🔥</div>
+                            <div class="product-body">
+                                <h4>炭焙铁观音 · 传统工艺</h4>
+                                <p>荔枝木炭慢火烘焙，茶汤温润，焦糖香与兰花香完美融合。</p>
+                                <span class="price-tag">¥198</span>
+                                <span class="origin-tag">安溪·感德</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="icon-dot"></span>茶具系列</div>
+                    <p style="color:var(--text-light); margin-bottom:18px;">国家级非遗 · 潮州朱泥手拉壶 · 匠心手作</p>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <div class="product-img">🫖</div>
+                            <div class="product-body">
+                                <h4>朱泥手拉壶 · 水平壶</h4>
+                                <p>潮州非遗传承人亲制，朱泥胎质细腻，适合冲泡单丛茶。</p>
+                                <span class="price-tag">¥680</span>
+                                <span class="origin-tag">潮州·枫溪</span>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img">🍶</div>
+                            <div class="product-body">
+                                <h4>白瓷功夫茶杯 · 套组</h4>
+                                <p>德化白瓷，薄如蝉翼，聚香效果极佳，一壶四杯套装。</p>
+                                <span class="price-tag">¥168</span>
+                                <span class="origin-tag">德化·白瓷</span>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <div class="product-img">🎋</div>
+                            <div class="product-body">
+                                <h4>竹制茶道六君子</h4>
+                                <p>精选五年以上老竹，手工打磨，茶道必备器具组合。</p>
+                                <span class="price-tag">¥128</span>
+                                <span class="origin-tag">潮州·竹艺</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ==================== 页脚 ==================== -->
+        <footer class="footer">
+            <span>潮汕功夫茶</span>
+            <span class="divider">|</span>
+            <span>始于1878</span>
+            <span class="divider">|</span>
+            <span>传承百年茶道</span>
+            <span class="divider">|</span>
+            <span>📍 潮州古城·牌坊街</span>
+            <br>
+            <span style="font-size:0.75rem;">© 2024 潮汕功夫茶 Chaozhou Gongfu Tea. All rights reserved.</span>
+        </footer>
+    </div>
+
+    <!-- ==================== 页面切换脚本 ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const pages = document.querySelectorAll('.page');
+
+            navButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 移除所有active
+                    navButtons.forEach(b => b.classList.remove('active'));
+                    pages.forEach(p => p.classList.remove('active'));
+
+                    // 激活当前
+                    this.classList.add('active');
+                    const targetPageId = this.getAttribute('data-page');
+                    const targetPage = document.getElementById(targetPageId);
+                    if (targetPage) {
+                        targetPage.classList.add('active');
+                        // 重新触发动画
+                        targetPage.style.animation = 'none';
+                        targetPage.offsetHeight; // 触发回流
+                        targetPage.style.animation = 'pageFadeIn 0.5s ease forwards';
+                    }
+
+                    // 滚动到内容区顶部
+                    const contentArea = document.querySelector('.content-area');
+                    if (contentArea) {
+                        contentArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            // 为菜单项添加点击效果
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const name = this.querySelector('.item-name')?.textContent || '茶品';
+                    alert(`已选择：${name}\n请前往外送页面下单，或到店享用。`);
+                });
+            });
+
+            // 为产品卡片添加点击效果
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const name = this.querySelector('h4')?.textContent || '产品';
+                    alert(`查看详情：${name}\n欢迎到店品鉴或在线下单。`);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
